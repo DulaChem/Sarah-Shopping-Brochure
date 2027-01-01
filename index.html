@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="si" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sarah Eco Foods — Digital Brochure &amp; Auto-Bill</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --crimson: #7f1d1d;
+      --crimson-dark: #450a0a;
+      --gold: #d4af37;
+      --gold-light: #fef08a;
+      --ivory: #fffdf7;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --border: #e5d5a8;
+    }
+    * { box-sizing: border-box; min-width: 0; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: "Noto Sans Sinhala", "Plus Jakarta Sans", "Noto Sans Tamil", "Noto Sans Arabic", sans-serif;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: linear-gradient(90deg, var(--crimson-dark), var(--crimson));
+      border-bottom: 2px solid var(--gold);
+      color: #fff;
+    }
+    .lang-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-btn {
+      border: 1px solid rgba(254, 240, 138, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--crimson-dark);
+      border-color: var(--gold-light);
+    }
+    .util-group { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      border: 1px solid var(--gold);
+      background: var(--crimson-dark);
+      color: var(--gold-light);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cart-pill {
+      background: var(--gold);
+      color: var(--crimson-dark);
+      border: none;
+    }
+    .hero {
+      background: radial-gradient(circle at top, #991b1b, var(--crimson-dark));
+      color: #fff;
+      padding: 28px 16px 34px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+    }
+    .logo-ring {
+      width: 156px;
+      height: 156px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      padding: 7px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), #92400e);
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.55);
+      overflow: hidden;
+    }
+    .logo-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      background: #fff;
+      display: block;
+      transform: scale(1.36);
+      transform-origin: center center;
+    }
+    .hero h1 { margin: 8px 0; font-size: clamp(22px, 5vw, 34px); color: var(--gold-light); }
+    .hero p { margin: 6px auto; max-width: 680px; line-height: 1.65; font-size: 14px; }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .meta-chip {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: var(--gold-light);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 14px 104px; }
+    .section-title {
+      font-size: 20px;
+      color: var(--crimson);
+      margin: 0 0 12px;
+      border-left: 4px solid var(--gold);
+      padding-left: 10px;
+    }
+    .card-panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 20px rgba(69, 10, 10, 0.06);
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .why-item {
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .cert-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .cert-badge {
+      background: #fef9c3;
+      color: var(--crimson-dark);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .product-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 22px rgba(69, 10, 10, 0.07);
+    }
+    .product-media {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #faf6eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 8px;
+    }
+    .product-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .product-title { margin: 0; font-size: 16px; color: var(--crimson-dark); }
+    .product-desc { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .price-row { display: flex; align-items: baseline; justify-content: space-between; margin-top: auto; }
+    .price { font-size: 17px; font-weight: 700; color: var(--crimson); }
+    .sku { font-size: 11px; color: var(--muted); font-family: monospace; }
+    .barcode-box {
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      text-align: center;
+    }
+    .barcode-btn {
+      margin-top: 4px;
+      background: transparent;
+      border: 1px solid var(--crimson);
+      color: var(--crimson);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .qty-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--crimson);
+      background: #fff;
+      color: var(--crimson);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qty-val { min-width: 24px; text-align: center; font-weight: 700; }
+    .add-btn {
+      flex: 1;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      color: var(--gold-light);
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .bill-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .primary-gold-btn {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--crimson-dark);
+      border: 1px solid #b45309;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .sticky-footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: var(--crimson-dark);
+      border-top: 2px solid var(--gold);
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .wa-btn {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 14px;
+      border: 2px solid var(--gold);
+      padding: 18px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .close-btn {
+      border: 1px solid var(--crimson);
+      background: #fff;
+      color: var(--crimson);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--crimson-dark); }
+    .field input, .field textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .radio-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; font-size: 13px; }
+    .bill-lines {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: var(--ivory);
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .bill-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .bill-line:last-child { border-bottom: none; }
+    .toast {
+      position: fixed;
+      bottom: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--crimson-dark);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      z-index: 95;
+      display: none;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="lang-group" role="group" aria-label="Language Switcher">
+      <button type="button" class="lang-btn active" data-lang="si">සිංහල</button>
+      <button type="button" class="lang-btn" data-lang="en">English</button>
+      <button type="button" class="lang-btn" data-lang="ta">தமிழ்</button>
+      <button type="button" class="lang-btn" data-lang="ar">العربية</button>
+    </div>
+    <div class="util-group">
+      <button type="button" id="soundToggleBtn" class="icon-btn" title="Ambient Sound">🔇</button>
+      <button type="button" id="openBillTopBtn" class="icon-btn cart-pill" title="Cart &amp; Final Bill">
+        🛒 <span id="topCartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="logo-ring">
+      <img
+        src="https://i.ibb.co/ZjpXs1L/Gemini-Generated-Image-12.jpg"
+        alt="Sarah Eco Foods Logo"
+        loading="eager"
+        referrerpolicy="no-referrer"
+      />
+    </div>
+    <h1 id="heroTitle">Sarah Eco Foods — පිරිසිදු දේශීය ධාන්‍ය හා කුළුබඩු</h1>
+    <p id="heroSubtitle">
+      රසායනික ද්‍රව්‍ය හෝ කෘත්‍රිම රසකාරක කිසිවක් නොමැතිව, දේශීය ගොවීන්ගෙන් සෘජුවම තෝරාගත් නැවුම් අස්වැන්න ඔබේ නිවසට හෝ ආයතනයට.
+    </p>
+    <p id="heroSlogan" style="color:#fef08a;font-weight:600;">“සොබාදහමේ පිරිසිදු රසය — විශ්වාසයෙන් ඔබේ මේසයට”</p>
+    <div class="meta-row">
+      <span class="meta-chip">Reg: PV 00284910-SEF</span>
+      <span class="meta-chip">No. 48, Galle Road, Kalutara</span>
+      <span class="meta-chip">WhatsApp: 070 40 40 776</span>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="card-panel">
+      <h2 class="section-title" id="storyHeading">අපේ කතාව — Sarah Eco Foods</h2>
+      <p id="storyText" style="margin:0;line-height:1.7;font-size:14px;">
+        කළු ගං කොමලියගේ සිසිල් පහසින් නැහැවුණු කළුතර පසේ සාරවත් බවත් සමඟ 2021 දී ඇරඹි Sarah Eco Foods, සියලු දෙනාටම ගැළපෙන පිරිසිදු ධාන්‍ය හා කුළුබඩු EAN-13 බාර්කෝඩ් සහිතව ගෙන එයි.
+      </p>
+      <div class="cert-strip" id="certStrip"></div>
+    </section>
+
+    <section class="card-panel">
+      <h2 class="section-title" id="whyHeading">ඇයි Sarah Eco Foods මිලදී ගත යුත්තේ?</h2>
+      <div class="why-grid" id="whyGrid"></div>
+    </section>
+
+    <section style="margin-bottom:22px;">
+      <h2 class="section-title" id="productsHeading">අපගේ විශේෂ නිෂ්පාදන</h2>
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <section class="card-panel">
+      <div class="bill-summary-bar">
+        <div>
+          <h2 class="section-title" id="billCardTitle" style="margin-bottom:4px;">අවසන් බිල්පත සකසන්න</h2>
+          <div id="billSummaryMeta" style="font-size:13px;color:var(--muted);">අයිතම: 0 • මුළු එකතුව: රු. 0</div>
+        </div>
+        <button type="button" id="openFinalBillBtn" class="primary-gold-btn">සම්පූර්ණ බිල බලන්න</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sticky-footer">
+    <div>
+      <div style="font-size:11px;color:#fef08a;" id="footerLabel">මුළු එකතුව</div>
+      <div style="font-size:16px;font-weight:700;" id="footerTotal">රු. 0</div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button type="button" id="footerBillBtn" class="primary-gold-btn" style="padding:8px 12px;font-size:12px;">🧾 Bill</button>
+      <button type="button" id="footerWaBtn" class="wa-btn">📲 WhatsApp</button>
+    </div>
+  </footer>
+
+  <!-- Final Bill & Order Modal -->
+  <div id="billModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="billModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="billModalTitle" style="margin:0;color:var(--crimson-dark);">අවසන් බිල්පත (Final Bill)</h3>
+        <button type="button" class="close-btn" data-close="billModal">✕</button>
+      </div>
+      <div id="billLines" class="bill-lines"></div>
+      <div style="display:flex;justify-content:space-between;font-weight:700;font-size:16px;color:var(--crimson);margin-bottom:12px;">
+        <span id="modalGrandLabel">මුළු එකතුව</span>
+        <span id="modalGrandTotal">රු. 0</span>
+      </div>
+      <div class="field">
+        <label id="lblCustName" for="custName">නම / ආයතනයේ නම</label>
+        <input id="custName" type="text" placeholder="ඔබේ නම හෝ ආයතනය" />
+      </div>
+      <div class="field">
+        <label id="lblCustAddr" for="custAddress">ලිපිනය</label>
+        <textarea id="custAddress" rows="2" placeholder="බෙදාහැරීමේ ලිපිනය"></textarea>
+      </div>
+      <div class="radio-row">
+        <label><input type="radio" name="payType" value="COD" checked /> <span id="payCod">COD</span></label>
+        <label><input type="radio" name="payType" value="Prepaid" /> <span id="payPrepaid">පෙර ගෙවීම (Prepaid)</span></label>
+        <label><input type="radio" name="payType" value="Pickup" /> <span id="payPickup">පැමිණ මිලදී ගැනීම (Pickup)</span></label>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;">
+        <button type="button" id="clearCartBtn" class="close-btn">හිස් කරන්න</button>
+        <button type="button" id="sendWaFinalBtn" class="wa-btn">📲 WhatsApp (070 40 40 776)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barcode Modal -->
+  <div id="barcodeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="barcodeModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="barcodeModalTitle" style="margin:0;color:var(--crimson-dark);">EAN-13 Barcode</h3>
+        <button type="button" class="close-btn" data-close="barcodeModal">✕</button>
+      </div>
+      <div id="barcodeModalBody" style="text-align:center;"></div>
+      <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;">
+        <button type="button" id="copyBarcodeBtn" class="primary-gold-btn">Copy EAN-13</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      const WHATSAPP_PHONE = "94704040776";
+      const PRODUCTS = [
+        {
+          id: "01",
+          code: "00001",
+          price: 650,
+          img: "https://i.ibb.co/Zz1ppYVv/Gemini-Generated-Image-6b86f56ec7a69e73.jpg",
+          i18n: {
+            si: { name: "01. කුරක්කන් පිටි (500g)", desc: "සාම්ප්‍රදායික දේශීය කුරක්කන් ඇට වලින් සකසන ලද පෝෂණීය පිටි." },
+            en: { name: "01. Kurakkan Flour (500g)", desc: "Stone-milled local finger millet flour rich in natural fiber." },
+            ta: { name: "01. குரக்கன் மாவு (500g)", desc: "உள்நாட்டு கேழ்வரகில் இருந்து தயாரிக்கப்பட்ட சத்தான மாவு." },
+            ar: { name: "01. دقيق الكوراكان (500غ)", desc: "دقيق دخن محلي مطحون بعناية وغني بالألياف الطبيعية." }
+          }
+        },
+        {
+          id: "02",
+          code: "00002",
+          price: 2300,
+          img: "https://i.ibb.co/0RwHPcK2/Gemini-Generated-Image-9.jpg",
+          i18n: {
+            si: { name: "02. මෝල්ට් සීරියල් (300g)", desc: "උදෑසන ආහාරය සඳහා සුදුසු ස්වභාවික ධාන්‍ය මිශ්‍රණය." },
+            en: { name: "02. Malt Cereal (300g)", desc: "Wholesome malted grain blend crafted for daily breakfasts." },
+            ta: { name: "02. மால்ட் சீரியல் (300g)", desc: "காலை உணவுக்கு ஏற்ற இயற்கை தானியக் கலவை." },
+            ar: { name: "02. حبوب المالت (300غ)", desc: "مزيج حبوب طبيعي مثالي للإفطار اليومي." }
+          }
+        },
+        {
+          id: "03",
+          code: "00003",
+          price: 950,
+          img: "https://i.ibb.co/G40Qrfp4/Gemini-Generated-Image-10.jpg",
+          i18n: {
+            si: { name: "03. දේශීය කුරුඳු (100g)", desc: "සුවඳවත් දේශීය කුරුඳු පොතු සහ කුඩු ඇසුරුම." },
+            en: { name: "03. Local Cinnamon (100g)", desc: "Aromatic native cinnamon quills harvested for rich flavor." },
+            ta: { name: "03. உள்நாட்டு இலவங்கப்பட்டை (100g)", desc: "நறுமணமிக்க உள்நாட்டு இலவங்கப்பட்டை பொதி." },
+            ar: { name: "03. قرفة محلية (100غ)", desc: "أعواد قرفة محلية عطرية بنكهة غنية." }
+          }
+        },
+        {
+          id: "04",
+          code: "00004",
+          price: 950,
+          img: "https://i.ibb.co/99Nqfwgy/Gemini-Generated-Image-11.jpg",
+          i18n: {
+            si: { name: "04. කොළ ගම්මිරිස් (100g)", desc: "නැවුම්ව අස්වනු නෙළූ දේශීය කොළ ගම්මිරිස්." },
+            en: { name: "04. Green Peppercorns (100g)", desc: "Freshly harvested local green peppercorns with bright heat." },
+            ta: { name: "04. பச்சை மிளகு (100g)", desc: "புதிதாக அறுவடை செய்யப்பட்ட உள்நாட்டு பச்சை மிளகு." },
+            ar: { name: "04. فلفل أخضر حب (100غ)", desc: "حبات فلفل أخضر محلية طازجة بنكهة مميزة." }
+          }
+        },
+        {
+          id: "05",
+          code: "00005",
+          price: 3850,
+          img: "https://i.ibb.co/Y4bgpcKY/Gemini-Generated-Image-6f33ac35ec858a0e.jpg",
+          i18n: {
+            si: { name: "05. උත්සව තෑගි පෙට්ටිය", desc: "කුරක්කන් පිටි, මෝල්ට් සීරියල්, කුරුඳු සහ ගම්මිරිස් ඇතුළත් විශේෂ පෙට්ටිය." },
+            en: { name: "05. Festive Gift Box", desc: "Curated hamper with Kurakkan Flour, Malt Cereal, Cinnamon & Peppercorns." },
+            ta: { name: "05. பண்டிகை பரிசுப் பெட்டி", desc: "குரக்கன் மாவு, மால்ட், இலவங்கப்பட்டை மற்றும் மிளகு அடங்கிய தொகுப்பு." },
+            ar: { name: "05. صندوق هدايا فاخر", desc: "تشكيلة مختارة من الكوراكان والمالت والقرفة والفلفل." }
+          }
+        }
+      ];
+
+      const I18N = {
+        si: {
+          dir: "ltr",
+          heroTitle: "Sarah Eco Foods — පිරිසිදු දේශීය ධාන්‍ය හා කුළුබඩු",
+          heroSubtitle: "රසායනික ද්‍රව්‍ය හෝ කෘත්‍රිම රසකාරක කිසිවක් නොමැතිව, දේශීය ගොවීන්ගෙන් සෘජුවම තෝරාගත් නැවුම් අස්වැන්න ඔබේ නිවසට හෝ ආයතනයට.",
+          heroSlogan: "“සොබාදහමේ පිරිසිදු රසය — විශ්වාසයෙන් ඔබේ මේසයට”",
+          storyHeading: "අපේ කතාව — Sarah Eco Foods",
+          storyText: "කළු ගං කොමලියගේ සිසිල් පහසින් නැහැවුණු කළුතර පසේ සාරවත් බවත් සමඟ 2021 දී ඇරඹි Sarah Eco Foods, සියලු දෙනාටම ගැළපෙන පිරිසිදු ධාන්‍ය හා කුළුබඩු EAN-13 බාර්කෝඩ් සහිතව ගෙන එයි.",
+          certs: ["Zero Aflatoxin Tested", "GMO-Free", "GMP / HACCP Aligned", "EAN-13"],
+          whyHeading: "ඇයි Sarah Eco Foods මිලදී ගත යුත්තේ?",
+          why: [
+            "ගොවිපළෙන් සෘජුවම — අතරමැදියන් නොමැති නැවුම් අස්වැන්න.",
+            "100% ස්වභාවික — කෘත්‍රිම රසකාරක හෝ වර්ණක නොමැත.",
+            "EAN-13 හඳුනාගැනීම — සෑම ඇසුරුමකම නිවැරදි බාර්කෝඩ් අංකය.",
+            "නිවසට හෝ ආයතනයට — COD, පෙර ගෙවීම හෝ පැමිණ ලබාගැනීම."
+          ],
+          productsHeading: "අපගේ විශේෂ නිෂ්පාදන",
+          addBtn: "එක් කරන්න",
+          barcodeBtn: "බාර්කෝඩ් විස්තර",
+          billCardTitle: "අවසන් බිල්පත සකසන්න",
+          openFinalBillBtn: "සම්පූර්ණ බිල බලන්න",
+          footerLabel: "මුළු එකතුව",
+          billModalTitle: "අවසන් බිල්පත (Final Bill)",
+          lblCustName: "නම / ආයතනයේ නම",
+          lblCustAddr: "ලිපිනය",
+          payCod: "COD",
+          payPrepaid: "පෙර ගෙවීම (Prepaid)",
+          payPickup: "පැමිණ මිලදී ගැනීම (Pickup)",
+          clearCartBtn: "හිස් කරන්න",
+          emptyCart: "තවමත් අයිතම එක් කර නැත.",
+          itemsLabel: "අයිතම",
+          totalLabel: "මුළු එකතුව",
+          copiedToast: "බාර්කෝඩ් අංකය පිටපත් විය",
+          waOrderNote: "මෙම බිල්පතේ අඩංගු භාණ්ඩ Sarah Eco Foods ආයතනයෙන් ලබා ගැනීමට අවශ්‍යයි."
+        },
+        en: {
+          dir: "ltr",
+          heroTitle: "Sarah Eco Foods — Pure Local Grains & Spices",
+          heroSubtitle: "Fresh harvests sourced directly from local farmers with zero artificial additives, delivered to your home or organization.",
+          heroSlogan: "“Pure Sri Lankan Harvest — Trusted at Your Table”",
+          storyHeading: "Our Story — Sarah Eco Foods",
+          storyText: "Born on fertile Kalutara soil nourished by the Kalu Ganga in 2021, Sarah Eco Foods brings pure, inclusive grains and spices with EAN-13 traceability.",
+          certs: ["Zero Aflatoxin Tested", "GMO-Free", "GMP / HACCP Aligned", "EAN-13"],
+          whyHeading: "Why Buy From Sarah Eco Foods?",
+          why: [
+            "Direct Farm Sourcing — Fresh batches straight from growers.",
+            "100% Natural — No artificial preservatives or dyes.",
+            "EAN-13 Traceability — Verified barcode on every pack.",
+            "Flexible Delivery — COD, Prepaid, or Pickup."
+          ],
+          productsHeading: "Featured Products",
+          addBtn: "Add",
+          barcodeBtn: "Barcode Details",
+          billCardTitle: "Generate Final Bill",
+          openFinalBillBtn: "View Full Bill",
+          footerLabel: "Grand Total",
+          billModalTitle: "Final Bill",
+          lblCustName: "Customer / Organization Name",
+          lblCustAddr: "Address",
+          payCod: "COD",
+          payPrepaid: "Prepaid",
+          payPickup: "Pickup",
+          clearCartBtn: "Clear",
+          emptyCart: "No items added yet.",
+          itemsLabel: "Items",
+          totalLabel: "Grand Total",
+          copiedToast: "Barcode copied",
+          waOrderNote: "I would like to order the items listed in this bill from Sarah Eco Foods."
+        },
+        ta: {
+          dir: "ltr",
+          heroTitle: "Sarah Eco Foods — தூய உள்நாட்டு தானியங்கள் & மசாலாக்கள்",
+          heroSubtitle: "செயற்கை சேர்க்கைகள் இல்லாமல் உள்நாட்டு விவசாயிகளிடமிருந்து நேரடியாகப் பெறப்பட்ட அறுவடை உங்கள் வீட்டிற்கோ நிறுவனத்திற்கோ.",
+          heroSlogan: "“இயற்கையின் தூய சுவை — நம்பிக்கையுடன் உங்கள் மேசைக்கு”",
+          storyHeading: "எங்கள் கதை — Sarah Eco Foods",
+          storyText: "2021-ல் களுத்துறையில் களு கங்கையின் வளத்தில் தொடங்கிய Sarah Eco Foods, EAN-13 பார்கோடுகளுடன் தூய தானியங்கள் மற்றும் மசாலாக்களை வழங்குகிறது.",
+          certs: ["Zero Aflatoxin Tested", "GMO-Free", "GMP / HACCP Aligned", "EAN-13"],
+          whyHeading: "ஏன் Sarah Eco Foods வாங்க வேண்டும்?",
+          why: [
+            "நேரடி விவசாய கொள்முதல் — புதிய அறுவடை.",
+            "100% இயற்கை — செயற்கை நிறமூட்டிகள் இல்லை.",
+            "EAN-13 அடையாளம் — துல்லியமான பார்கோடு.",
+            "COD, முன்பணம் அல்லது நேரடி வருகை."
+          ],
+          productsHeading: "சிறப்பு தயாரிப்புகள்",
+          addBtn: "சேர்",
+          barcodeBtn: "பார்கோடு விவரம்",
+          billCardTitle: "இறுதி பில் தயாரிக்கவும்",
+          openFinalBillBtn: "முழு பில் காண்க",
+          footerLabel: "மொத்த தொகை",
+          billModalTitle: "இறுதி பில்",
+          lblCustName: "பெயர் / நிறுவனம்",
+          lblCustAddr: "முகவரி",
+          payCod: "COD",
+          payPrepaid: "முன்பணம் (Prepaid)",
+          payPickup: "நேரடி கொள்முதல் (Pickup)",
+          clearCartBtn: "காலி செய்",
+          emptyCart: "தயாரிப்புகள் எதுவும் சேர்க்கப்படவில்லை.",
+          itemsLabel: "பொருட்கள்",
+          totalLabel: "மொத்த தொகை",
+          copiedToast: "பார்கோடு நகலெடுக்கப்பட்டது",
+          waOrderNote: "இந்த பில்லில் உள்ள பொருட்களை Sarah Eco Foods நிறுவனத்திடமிருந்து பெற விரும்புகிறேன்."
+        },
+        ar: {
+          dir: "rtl",
+          heroTitle: "Sarah Eco Foods — حبوب وتوابل محلية نقية",
+          heroSubtitle: "محاصيل طازجة مباشرة من المزارعين دون إضافات صناعية، تصل إلى منزلك أو مؤسستك.",
+          heroSlogan: "“نكهة الطبيعة النقية — بثقة إلى مائدتك”",
+          storyHeading: "قصتنا — Sarah Eco Foods",
+          storyText: "انطلقت في كالوتارا عام 2021 على ضفاف نهر كالو لتقديم حبوب وتوابل نقية وموثوقة برمز EAN-13.",
+          certs: ["Zero Aflatoxin Tested", "GMO-Free", "GMP / HACCP Aligned", "EAN-13"],
+          whyHeading: "لماذا تشتري من Sarah Eco Foods؟",
+          why: [
+            "مصدر مباشر من المزارع.",
+            "طبيعي 100% بدون مواد حافظة.",
+            "رمز EAN-13 واضح لكل عبوة.",
+            "الدفع عند الاستلام أو مسبق أو استلام."
+          ],
+          productsHeading: "منتجاتنا المميزة",
+          addBtn: "إضافة",
+          barcodeBtn: "تفاصيل الباركود",
+          billCardTitle: "إنشاء الفاتورة النهائية",
+          openFinalBillBtn: "عرض الفاتورة الكاملة",
+          footerLabel: "الإجمالي",
+          billModalTitle: "الفاتورة النهائية",
+          lblCustName: "الاسم / اسم المؤسسة",
+          lblCustAddr: "العنوان",
+          payCod: "الدفع عند الاستلام (COD)",
+          payPrepaid: "دفع مسبق (Prepaid)",
+          payPickup: "استلام مباشر (Pickup)",
+          clearCartBtn: "تفريغ",
+          emptyCart: "لم تتم إضافة منتجات بعد.",
+          itemsLabel: "العناصر",
+          totalLabel: "الإجمالي",
+          copiedToast: "تم نسخ الباركود",
+          waOrderNote: "أرغب في طلب الأصناف الواردة في هذه الفاتورة من Sarah Eco Foods."
+        }
+      };
+
+      const L_CODES = ["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"];
+      const G_CODES = ["0100111","0110011","0011011","0100001","0011101","0111001","0000101","0010001","0001001","0010111"];
+      const R_CODES = ["1110010","1100110","1101100","1000010","1011100","1001110","1010000","1000100","1001000","1110100"];
+      const PARITY = ["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"];
+
+      function calcCheckDigit(code12) {
+        let sumOdd = 0, sumEven = 0;
+        for (let i = 0; i < 12; i++) {
+          const d = Number(code12[i]);
+          if (i % 2 === 0) sumOdd += d;
+          else sumEven += d;
+        }
+        return (10 - ((sumOdd + sumEven * 3) % 10)) % 10;
+      }
+
+      function getEan13(itemCode) {
+        const base12 = "4791904" + itemCode;
+        return base12 + String(calcCheckDigit(base12));
+      }
+
+      function buildBarcodeSvg(ean) {
+        const first = Number(ean[0]);
+        const parity = PARITY[first];
+        let bits = "101";
+        for (let i = 1; i <= 6; i++) {
+          const d = Number(ean[i]);
+          bits += parity[i - 1] === "G" ? G_CODES[d] : L_CODES[d];
+        }
+        bits += "01010";
+        for (let i = 7; i <= 12; i++) {
+          bits += R_CODES[Number(ean[i])];
+        }
+        bits += "101";
+        let rects = "";
+        for (let i = 0; i < bits.length; i++) {
+          if (bits[i] === "1") {
+            rects += `<rect x="${i * 2}" y="0" width="2" height="36" fill="#111827"/>`;
+          }
+        }
+        return `<svg viewBox="0 0 ${bits.length * 2} 48" width="100%" height="44" aria-label="${ean}">${rects}<text x="${bits.length}" y="46" text-anchor="middle" font-size="9" font-family="monospace" fill="#111827">${ean}</text></svg>`;
+      }
+
+      let currentLang = "si";
+      let activeBarcode = "";
+      const qtyMap = { "01": 1, "02": 1, "03": 1, "04": 1, "05": 1 };
+      const cart = {};
+
+      let audioCtx = null;
+      let soundOn = false;
+
+      function ensureAudioCtx() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, duration, type, volume) {
+        if (!soundOn) return;
+        try {
+          const ctx = ensureAudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || "sine";
+          osc.frequency.value = freq || 660;
+          gain.gain.setValueAtTime(volume || 0.035, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + (duration || 0.08));
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + (duration || 0.08));
+        } catch (_) {}
+      }
+
+      function playButtonClick(kind) {
+        if (!soundOn) return;
+        if (kind === "add") {
+          playTone(740, 0.07, "triangle", 0.04);
+          setTimeout(() => playTone(988, 0.11, "sine", 0.035), 55);
+        } else if (kind === "wa") {
+          playTone(587, 0.08, "sine", 0.04);
+          setTimeout(() => playTone(880, 0.14, "triangle", 0.04), 70);
+        } else if (kind === "close") {
+          playTone(440, 0.07, "sine", 0.03);
+        } else {
+          playTone(620, 0.055, "triangle", 0.03);
+        }
+      }
+
+      function toggleSound() {
+        const btn = document.getElementById("soundToggleBtn");
+        try {
+          if (!soundOn) {
+            soundOn = true;
+            ensureAudioCtx();
+            playTone(528, 0.22, "sine", 0.045);
+            setTimeout(() => playTone(792, 0.28, "sine", 0.035), 110);
+            btn.textContent = "🔊";
+          } else {
+            playTone(420, 0.08, "sine", 0.03);
+            soundOn = false;
+            btn.textContent = "🔇";
+          }
+        } catch (_) {
+          soundOn = !soundOn;
+          btn.textContent = soundOn ? "🔊" : "🔇";
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 1800);
+      }
+
+      function formatRs(n) {
+        return "රු. " + Number(n || 0).toLocaleString("en-US");
+      }
+
+      function renderStaticText() {
+        const t = I18N[currentLang];
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = t.dir;
+
+        document.querySelectorAll(".lang-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.lang === currentLang);
+        });
+
+        [
+          "heroTitle", "heroSubtitle", "heroSlogan", "storyHeading", "storyText",
+          "whyHeading", "productsHeading", "billCardTitle", "openFinalBillBtn",
+          "footerLabel", "billModalTitle", "lblCustName", "lblCustAddr",
+          "payCod", "payPrepaid", "payPickup", "clearCartBtn"
+        ].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && t[id]) el.textContent = t[id];
+        });
+
+        const whyGrid = document.getElementById("whyGrid");
+        whyGrid.innerHTML = t.why.map((line) => `<div class="why-item">✦ ${line}</div>`).join("");
+
+        const certStrip = document.getElementById("certStrip");
+        if (certStrip && Array.isArray(t.certs)) {
+          certStrip.innerHTML = t.certs.map((c) => `<span class="cert-badge">✓ ${c}</span>`).join("");
+        }
+      }
+
+      function renderProducts() {
+        const t = I18N[currentLang];
+        const grid = document.getElementById("productsGrid");
+        grid.innerHTML = PRODUCTS.map((p) => {
+          const info = p.i18n[currentLang] || p.i18n.en;
+          const ean = getEan13(p.code);
+          return `
+            <article class="product-card">
+              <div class="product-media">
+                <img src="${p.img}" alt="${info.name}" loading="eager" referrerpolicy="no-referrer" />
+              </div>
+              <div class="product-body">
+                <h3 class="product-title">${info.name}</h3>
+                <p class="product-desc">${info.desc}</p>
+                <div class="barcode-box">
+                  ${buildBarcodeSvg(ean)}
+                  <button type="button" class="barcode-btn" data-ean="${ean}" data-name="${info.name}">${t.barcodeBtn}</button>
+                </div>
+                <div class="price-row">
+                  <span class="price">${formatRs(p.price)}</span>
+                  <span class="sku">EAN ${ean}</span>
+                </div>
+                <div class="qty-row">
+                  <button type="button" class="qty-btn" data-dec="${p.id}">-</button>
+                  <span class="qty-val" id="qty-${p.id}">${qtyMap[p.id]}</span>
+                  <button type="button" class="qty-btn" data-inc="${p.id}">+</button>
+                  <button type="button" class="add-btn" data-add="${p.id}">${t.addBtn}</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function renderBill() {
+        const t = I18N[currentLang];
+        let totalQty = 0;
+        let grandTotal = 0;
+        const lines = [];
+
+        PRODUCTS.forEach((p) => {
+          const q = cart[p.id] || 0;
+          if (q > 0) {
+            const sub = q * p.price;
+            totalQty += q;
+            grandTotal += sub;
+            const info = p.i18n[currentLang] || p.i18n.en;
+            lines.push(`<div class="bill-line"><span>${info.name} × ${q}</span><strong>${formatRs(sub)}</strong></div>`);
+          }
+        });
+
+        document.getElementById("topCartCount").textContent = String(totalQty);
+        document.getElementById("footerTotal").textContent = formatRs(grandTotal);
+        document.getElementById("modalGrandTotal").textContent = formatRs(grandTotal);
+        document.getElementById("modalGrandLabel").textContent = t.totalLabel;
+        document.getElementById("billSummaryMeta").textContent = `${t.itemsLabel}: ${totalQty} • ${t.totalLabel}: ${formatRs(grandTotal)}`;
+
+        const linesEl = document.getElementById("billLines");
+        linesEl.innerHTML = lines.length ? lines.join("") : `<div style="color:var(--muted);">${t.emptyCart}</div>`;
+      }
+
+      function openModal(id) {
+        renderBill();
+        document.getElementById(id).classList.add("open");
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("open");
+      }
+
+      function sendWhatsApp() {
+        let totalQty = 0;
+        let grandTotal = 0;
+        const rows = [];
+        PRODUCTS.forEach((p) => {
+          const q = cart[p.id] || 0;
+          if (q > 0) {
+            const sub = q * p.price;
+            totalQty += q;
+            grandTotal += sub;
+            const info = p.i18n[currentLang] || p.i18n.en;
+            rows.push(`- ${info.name} x${q} = ${formatRs(sub)}`);
+          }
+        });
+        if (!rows.length) {
+          showToast(I18N[currentLang].emptyCart);
+          return;
+        }
+        const name = document.getElementById("custName").value.trim() || "-";
+        const addr = document.getElementById("custAddress").value.trim() || "-";
+        const payEl = document.querySelector('input[name="payType"]:checked');
+        const payType = payEl ? payEl.value : "COD";
+
+        const text = [
+          "*Sarah Eco Foods — Final Bill*",
+          I18N[currentLang].waOrderNote,
+          "Reg: PV 00284910-SEF",
+          `Name/Org: ${name}`,
+          `Address: ${addr}`,
+          `Payment/Order: ${payType}`,
+          "--------------------",
+          ...rows,
+          "--------------------",
+          `Items: ${totalQty} | Total: ${formatRs(grandTotal)}`
+        ].join("\n");
+
+        const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+
+      document.addEventListener("click", (e) => {
+        const langBtn = e.target.closest(".lang-btn");
+        if (langBtn) {
+          playButtonClick("tap");
+          currentLang = langBtn.dataset.lang;
+          renderStaticText();
+          renderProducts();
+          renderBill();
+          return;
+        }
+
+        const dec = e.target.closest("[data-dec]");
+        if (dec) {
+          playButtonClick("tap");
+          const id = dec.dataset.dec;
+          qtyMap[id] = Math.max(1, (qtyMap[id] || 1) - 1);
+          document.getElementById("qty-" + id).textContent = String(qtyMap[id]);
+          return;
+        }
+
+        const inc = e.target.closest("[data-inc]");
+        if (inc) {
+          playButtonClick("tap");
+          const id = inc.dataset.inc;
+          qtyMap[id] = (qtyMap[id] || 1) + 1;
+          document.getElementById("qty-" + id).textContent = String(qtyMap[id]);
+          return;
+        }
+
+        const add = e.target.closest("[data-add]");
+        if (add) {
+          playButtonClick("add");
+          const id = add.dataset.add;
+          cart[id] = (cart[id] || 0) + (qtyMap[id] || 1);
+          renderBill();
+          showToast("✓");
+          return;
+        }
+
+        const bcBtn = e.target.closest(".barcode-btn");
+        if (bcBtn) {
+          playButtonClick("tap");
+          activeBarcode = bcBtn.dataset.ean;
+          document.getElementById("barcodeModalBody").innerHTML =
+            `<div style="font-weight:700;margin-bottom:8px;">${bcBtn.dataset.name}</div>` +
+            buildBarcodeSvg(activeBarcode) +
+            `<div style="margin-top:8px;font-family:monospace;font-size:15px;">${activeBarcode}</div>`;
+          openModal("barcodeModal");
+          return;
+        }
+
+        const closeEl = e.target.closest("[data-close]");
+        if (closeEl) {
+          playButtonClick("close");
+          closeModal(closeEl.dataset.close);
+          return;
+        }
+
+        if (e.target.classList.contains("modal-backdrop")) {
+          playButtonClick("close");
+          e.target.classList.remove("open");
+        }
+      });
+
+      document.getElementById("soundToggleBtn").addEventListener("click", toggleSound);
+      document.getElementById("openBillTopBtn").addEventListener("click", () => { playButtonClick("tap"); openModal("billModal"); });
+      document.getElementById("openFinalBillBtn").addEventListener("click", () => { playButtonClick("tap"); openModal("billModal"); });
+      document.getElementById("footerBillBtn").addEventListener("click", () => { playButtonClick("tap"); openModal("billModal"); });
+      document.getElementById("footerWaBtn").addEventListener("click", () => { playButtonClick("wa"); openModal("billModal"); });
+      document.getElementById("sendWaFinalBtn").addEventListener("click", () => { playButtonClick("wa"); sendWhatsApp(); });
+
+      document.getElementById("clearCartBtn").addEventListener("click", () => {
+        playButtonClick("close");
+        Object.keys(cart).forEach((k) => delete cart[k]);
+        renderBill();
+      });
+
+      document.getElementById("copyBarcodeBtn").addEventListener("click", () => {
+        playButtonClick("add");
+        if (!activeBarcode) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(activeBarcode).catch(() => {});
+        }
+        showToast(I18N[currentLang].copiedToast);
+      });
+
+      renderStaticText();
+      renderProducts();
+      renderBill();
+    })();
+  </script>
+</body>
+</html>
