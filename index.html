@@ -61,6 +61,16 @@
       border-color: var(--gold-light);
     }
     .util-group { display: flex; align-items: center; gap: 8px; }
+    .live-clock {
+      border: 1px solid rgba(254, 240, 138, 0.55);
+      background: rgba(0, 0, 0, 0.3);
+      color: var(--gold-light);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
     .icon-btn {
       border: 1px solid var(--gold);
       background: var(--crimson-dark);
@@ -380,6 +390,7 @@
       <button type="button" class="lang-btn" data-lang="ar">العربية</button>
     </div>
     <div class="util-group">
+      <span id="liveDateTime" class="live-clock" aria-live="polite">--</span>
       <button type="button" id="soundToggleBtn" class="icon-btn" title="Ambient Sound">🔇</button>
       <button type="button" id="openBillTopBtn" class="icon-btn cart-pill" title="Cart &amp; Final Bill">
         🛒 <span id="topCartCount">0</span>
@@ -456,6 +467,7 @@
         <h3 id="billModalTitle" style="margin:0;color:var(--crimson-dark);">අවසන් බිල්පත (Final Bill)</h3>
         <button type="button" class="close-btn" data-close="billModal">✕</button>
       </div>
+      <div id="billDateTime" style="font-size:12px;color:var(--muted);margin-bottom:8px;font-weight:600;"></div>
       <div id="billLines" class="bill-lines"></div>
       <div style="display:flex;justify-content:space-between;font-weight:700;font-size:16px;color:var(--crimson);margin-bottom:12px;">
         <span id="modalGrandLabel">මුළු එකතුව</span>
@@ -588,6 +600,8 @@
           billModalTitle: "අවසන් බිල්පත (Final Bill)",
           lblCustName: "නම / ආයතනයේ නම",
           lblCustAddr: "ලිපිනය",
+          phCustName: "ඔබේ නම හෝ ආයතනය",
+          phCustAddr: "බෙදාහැරීමේ ලිපිනය",
           payCod: "COD",
           payPrepaid: "පෙර ගෙවීම (Prepaid)",
           payPickup: "පැමිණ මිලදී ගැනීම (Pickup)",
@@ -622,6 +636,8 @@
           billModalTitle: "Final Bill",
           lblCustName: "Customer / Organization Name",
           lblCustAddr: "Address",
+          phCustName: "Your name or organization",
+          phCustAddr: "Delivery address",
           payCod: "COD",
           payPrepaid: "Prepaid",
           payPickup: "Pickup",
@@ -656,6 +672,8 @@
           billModalTitle: "இறுதி பில்",
           lblCustName: "பெயர் / நிறுவனம்",
           lblCustAddr: "முகவரி",
+          phCustName: "உங்கள் பெயர் அல்லது நிறுவனம்",
+          phCustAddr: "விநியோக முகவரி",
           payCod: "COD",
           payPrepaid: "முன்பணம் (Prepaid)",
           payPickup: "நேரடி கொள்முதல் (Pickup)",
@@ -690,6 +708,8 @@
           billModalTitle: "الفاتورة النهائية",
           lblCustName: "الاسم / اسم المؤسسة",
           lblCustAddr: "العنوان",
+          phCustName: "اسمك أو اسم المؤسسة",
+          phCustAddr: "عنوان التوصيل",
           payCod: "الدفع عند الاستلام (COD)",
           payPrepaid: "دفع مسبق (Prepaid)",
           payPickup: "استلام مباشر (Pickup)",
@@ -826,6 +846,31 @@
         return "රු. " + Number(n || 0).toLocaleString("en-US");
       }
 
+      function getFormattedDateTime() {
+        const localeMap = { si: "si-LK", en: "en-GB", ta: "ta-LK", ar: "ar-SA" };
+        const now = new Date();
+        try {
+          return now.toLocaleString(localeMap[currentLang] || "en-GB", {
+            year: "numeric",
+            month: "short",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+          });
+        } catch (_) {
+          return now.toISOString().replace("T", " ").slice(0, 19);
+        }
+      }
+
+      function updateLiveDateTime() {
+        const stamp = getFormattedDateTime();
+        const topEl = document.getElementById("liveDateTime");
+        const billEl = document.getElementById("billDateTime");
+        if (topEl) topEl.textContent = stamp;
+        if (billEl) billEl.textContent = stamp;
+      }
+
       function renderStaticText() {
         const t = I18N[currentLang];
         document.documentElement.lang = currentLang;
@@ -845,6 +890,12 @@
           if (el && t[id]) el.textContent = t[id];
         });
 
+        const nameInput = document.getElementById("custName");
+        const addrInput = document.getElementById("custAddress");
+        if (nameInput && t.phCustName) nameInput.placeholder = t.phCustName;
+        if (addrInput && t.phCustAddr) addrInput.placeholder = t.phCustAddr;
+
+        updateLiveDateTime();
         const whyGrid = document.getElementById("whyGrid");
         whyGrid.innerHTML = t.why.map((line) => `<div class="why-item">✦ ${line}</div>`).join("");
 
@@ -946,9 +997,11 @@
         const addr = document.getElementById("custAddress").value.trim() || "-";
         const payEl = document.querySelector('input[name="payType"]:checked');
         const payType = payEl ? payEl.value : "COD";
+        const stamp = getFormattedDateTime();
 
         const text = [
           "*Sarah Eco Foods — Final Bill*",
+          `Date/Time: ${stamp}`,
           I18N[currentLang].waOrderNote,
           "Reg: PV 00284910-SEF",
           `Name/Org: ${name}`,
@@ -1053,6 +1106,7 @@
       renderStaticText();
       renderProducts();
       renderBill();
+      setInterval(updateLiveDateTime, 1000);
     })();
   </script>
 </body>
